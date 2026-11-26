@@ -1,0 +1,28 @@
+# Template file for 'tray-tui'
+pkgname=tray-tui
+version=0.3.3
+revision=1
+build_style=cargo
+build_helper="qemu"
+short_desc="System tray in your terminal"
+maintainer="Oleg Fedotov <ol.fed25@gmail.com>"
+license="MIT"
+homepage="https://github.com/Levizor/tray-tui"
+distfiles="https://github.com/Levizor/tray-tui/archive/refs/tags/${version}.tar.gz"
+checksum=a53f8493c488a5c5e0ea976e312e0198b0c42724ce95d383828f66da1cac936d
+
+do_check() {
+	cargo test --target ${RUST_TARGET} --workspace --locked
+}
+
+post_install() {
+	local sh
+
+	vlicense LICENSE
+	vsconf config_example.toml
+
+	for sh in bash fish zsh; do
+		vtargetrun "${DESTDIR}/usr/bin/tray-tui" --completions "${sh}" > "tray-tui.${sh}"
+		vcompletion "tray-tui.${sh}" "${sh}"
+	done
+}

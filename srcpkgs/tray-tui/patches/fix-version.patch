@@ -1,0 +1,22 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1696,7 +1696,7 @@
+ 
+ [[package]]
+ name = "tray-tui"
+-version = "0.3.2"
++version = "0.3.3"
+ dependencies = [
+  "clap",
+  "clap_complete",
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -4,7 +4,7 @@
+ repository = "https://github.com/Levizor/tray-tui"
+ homepage = "https://github.com/Levizor/tray-tui"
+ 
+-version = "0.3.2"
++version = "0.3.3"
+ authors = [
+   "Levizor <levizor@disroot.org>",
+   "EliasDevis <elias.devis@protonmail.com>",
